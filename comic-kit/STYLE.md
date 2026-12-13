@@ -37,3 +37,8 @@ with correct attachments (staff or necklace when specified).
 No 3D render, no human anatomy, no protruding breasts, no extra gems,
 no random decorative pattern noise, no photoreal hair, no fingers.
 ```
+
+
+## مرجع‌های جاری v02
+
+[کاراکترها (PNG)](characters/character-lineup-v02.png) · [سنگ‌ها (PNG)](stones/gemstone-design-sheet-v02.png) · [هندسهٔ سنگ‌ها (SVG)](stones/stones-combined-separated.svg). برای اختلاف‌های تصویری شناخته‌شده و تقدم منابع به [DESIGN_SYSTEM.md](characters/DESIGN_SYSTEM.md) مراجعه کنید.

@@ -133,7 +133,7 @@
 </g>
 <path d="M125 560H585 M815 560H1275" stroke="#d7ac53" stroke-width="2" />
 <text x="700" y="569" text-anchor="middle" fill="#3c291b" font-family="Georgia, serif" font-size="25" font-weight="bold" letter-spacing="3">THREE STONES</text>
-<g transform="translate(205 655) scale(.68) translate(-124 -10)"><use href="#stone-yellow" /></g>
+<g transform="translate(205 655) scale(.72) translate(-124 -10)"><use href="#stone-yellow" /></g>
 <g transform="translate(570 655) scale(.72) translate(-17 -141)"><use href="#stone-blue" /></g>
 <g transform="translate(1060 655) scale(.72) translate(-294 -120)"><use href="#stone-red" /></g>
 <g fill="#3c291b" text-anchor="middle" font-family="Georgia, serif" font-size="25" letter-spacing="2">
