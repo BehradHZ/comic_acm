@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سه سنگ | The Three Stones</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #29231d;
+      --muted: #766d62;
+      --paper: #fbf7ed;
+      --paper-deep: #f4ecdc;
+      --line: #e9dfcc;
+      --blue: #2474cf;
+      --red: #d94336;
+      --gold: #f2bd28;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 44px 22px 64px;
+      color: var(--ink);
+      background: #f6f2e9;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .page { width: min(1080px, 100%); margin: 0 auto; }
+    .intro { text-align: center; margin: 0 auto 28px; }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #9a7b43;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.045em; font-weight: 800; }
+    .subtitle { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+    .section-title {
+      display: flex; align-items: center; gap: 14px;
+      margin: 36px 0 16px;
+      font-size: 16px; font-weight: 750;
+    }
+    .section-title::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #e8deca;
+      border-radius: 28px;
+      padding: clamp(10px, 3vw, 28px);
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255,255,255,.96), rgba(255,255,255,.3) 45%, transparent 73%),
+        radial-gradient(#e8d9b9 0.7px, transparent 0.8px) 0 0 / 10px 10px,
+        var(--paper);
+      box-shadow: 0 18px 50px rgba(65, 48, 22, .08), inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .hero-svg { display: block; width: min(100%, 760px); height: auto; margin: 0 auto; }
+    .stones-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; direction: ltr; }
+    .stone-card { direction: rtl; }
+    .stone-card {
+      min-width: 0;
+      overflow: hidden;
+      padding: 15px 16px 18px;
+      border: 1px solid #e8deca;
+      border-radius: 22px;
+      background: linear-gradient(155deg, #fffdf8, #f8f1e4);
+      box-shadow: 0 12px 30px rgba(65, 48, 22, .055);
+    }
+    .stone-stage {
+      display: grid; place-items: center;
+      min-height: 260px;
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,.95), rgba(255,255,255,.12) 68%),
+        radial-gradient(#e8dcc5 .65px, transparent .8px) 0 0 / 9px 9px;
+    }
+    .stone-stage svg { display: block; width: 100%; height: 260px; overflow: visible; }
+    .stone-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 3px 0; }
+    .stone-name { font-size: 15px; font-weight: 800; }
+    .stone-role { color: var(--muted); font-size: 11px; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 0 4px rgba(0,0,0,.035); }
+    .note { margin: 17px 2px 0; color: #847a6d; font-size: 12px; line-height: 1.8; text-align: center; }
+    @media (max-width: 700px) {
+      body { padding: 28px 14px 44px; }
+      .stones-grid { grid-template-columns: 1fr; gap: 13px; }
+      .stone-card { display: grid; grid-template-columns: minmax(0, 1fr) 120px; align-items: center; gap: 12px; padding: 10px 13px; }
+      .stone-stage { min-height: 150px; grid-column: 2; grid-row: 1; }
+      .stone-stage svg { height: 150px; }
+      .stone-meta { display: block; grid-column: 1; grid-row: 1; padding: 0; }
+      .stone-name { font-size: 16px; }
+      .stone-role { margin-top: 5px; }
+      .swatch { display: inline-block; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reusable vector artwork. Each stone is an independent, editable SVG group. -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute; overflow:hidden">
+    <defs>
+      <linearGradient id="goldBase" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff17a"/><stop offset=".42" stop-color="#f7cb36"/><stop offset="1" stop-color="#d98a16"/>
+      </linearGradient>
+      <linearGradient id="goldLight" x1="0" y1="0" x2=".8" y2="1">
+        <stop offset="0" stop-color="#fff9bd"/><stop offset="1" stop-color="#f4c52c"/>
+      </linearGradient>
+      <linearGradient id="goldDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e7a51e"/><stop offset="1" stop-color="#b96d16"/>
+      </linearGradient>
+      <linearGradient id="blueBase" x1="0" y1="0" x2=".9" y2="1">
+        <stop offset="0" stop-color="#9ce5ff"/><stop offset=".42" stop-color="#4da7f0"/><stop offset="1" stop-color="#164cae"/>
+      </linearGradient>
+      <linearGradient id="blueLight" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d5f8ff"/><stop offset="1" stop-color="#68bafa"/>
+      </linearGradient>
+      <linearGradient id="blueDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#347edb"/><stop offset="1" stop-color="#153b91"/>
+      </linearGradient>
+      <linearGradient id="redBase" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff9a83"/><stop offset=".4" stop-color="#ec5140"/><stop offset="1" stop-color="#a51f26"/>
+      </linearGradient>
+      <linearGradient id="redLight" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff0e8"/><stop offset="1" stop-color="#f87963"/>
+      </linearGradient>
+      <linearGradient id="redDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d83b34"/><stop offset="1" stop-color="#8e1e27"/>
+      </linearGradient>
+      <filter id="stoneShadow" x="-25%" y="-25%" width="150%" height="160%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+        <feOffset dy="4" result="offset"/>
+        <feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <pattern id="facetGrain" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="1.2" cy="1.2" r=".55" fill="#fff" opacity=".22"/>
+        <circle cx="5.4" cy="4.8" r=".45" fill="#542d21" opacity=".08"/>
+      </pattern>
+
+      <path id="yellowSilhouette" d="M124 96 L125 68 L173 47 L212 54 L226 20 Q264 2 302 19 L316 54 L349 47 L402 72 L438 103 L430 136 L342 198 L331 226 L309 239 L309 309 L279 326 L251 310 L251 249 L197 220 L196 148 L153 136 Z"/>
+      <clipPath id="yellowClip"><use href="#yellowSilhouette"/></clipPath>
+      <g id="stone-yellow" filter="url(#stoneShadow)">
+        <use href="#yellowSilhouette" fill="url(#goldBase)" stroke="#3c291b" stroke-width="8" stroke-linejoin="round"/>
+        <g clip-path="url(#yellowClip)">
+          <!-- crown's three raised facets -->
+          <path d="M126 70 L177 51 L233 136 L201 145 Z" fill="#f8d64c" stroke="#fff2a3" stroke-width="2.4"/>
+          <path d="M177 51 L211 56 L264 151 L233 136 Z" fill="#eeb42b" opacity=".9"/>
+          <path d="M228 20 L264 10 L298 23 L296 151 L267 185 L235 165 Z" fill="url(#goldLight)" stroke="#fff4b0" stroke-width="2.5"/>
+          <path d="M264 10 L298 23 L296 151 L267 185 Z" fill="#f6d54a" opacity=".88"/>
+          <path d="M316 55 L349 51 L400 74 L433 104 L340 164 L303 146 Z" fill="#f4c53b" stroke="#fff0a0" stroke-width="2.4"/>
+          <path d="M349 51 L400 74 L433 104 L340 164 L367 105 Z" fill="#e9a925" opacity=".78"/>
+          <!-- central junction and lower stem -->
+          <path d="M198 147 L267 185 L340 147 L331 226 L309 239 L309 309 L279 326 L251 310 L251 249 L197 220 Z" fill="url(#goldDark)" stroke="#fbe58b" stroke-width="2.5"/>
+          <path d="M198 147 L267 185 L267 222 L251 249 L197 220 Z" fill="#f4c33b" opacity=".95"/>
+          <path d="M267 185 L340 147 L331 226 L309 239 L267 222 Z" fill="#e9a72a" opacity=".92"/>
+          <path d="M267 222 L309 239 L309 309 L279 326 L267 318 Z" fill="#d88d1c" opacity=".7"/>
+          <path d="M251 249 L267 222 L267 318 L251 310 Z" fill="#f8d44b" opacity=".65"/>
+          <!-- sharp facet seams -->
+          <path d="M177 51 L201 145 L233 136 M228 20 L235 165 L267 185 M298 23 L296 151 L340 164 M316 55 L303 146 M198 147 L267 185 L340 147 M267 185 L267 318" fill="none" stroke="#fff7c7" stroke-width="2" opacity=".75"/>
+          <path d="M124 96 L177 51 L212 54 L226 20 M349 47 L402 72 L438 103" fill="none" stroke="#fff9d5" stroke-width="2.3" opacity=".7"/>
+          <rect x="115" y="0" width="335" height="335" fill="url(#facetGrain)" opacity=".55"/>
+          <path d="M237 24 L264 15 L290 26 L287 34 L240 34 Z" fill="#fff" opacity=".62"/>
+          <path d="M132 73 L175 55 L188 72 L145 91 Z" fill="#fff" opacity=".32"/>
+          <path d="M354 56 L394 76 L409 92 L371 79 Z" fill="#fff" opacity=".3"/>
+        </g>
+        <use href="#yellowSilhouette" fill="none" stroke="#3b2819" stroke-width="7" stroke-linejoin="round"/>
+      </g>
+
+      <path id="blueSilhouette" d="M151 141 Q169 139 188 151 L194 210 L250 240 L251 302 L279 322 L308 306 L328 324 L328 399 L306 433 L283 442 L126 440 Q73 432 42 399 Q17 373 17 332 Q15 286 43 256 Q56 242 75 230 Q77 192 103 164 Q124 143 151 141 Z"/>
+      <clipPath id="blueClip"><use href="#blueSilhouette"/></clipPath>
+      <g id="stone-blue" filter="url(#stoneShadow)">
+        <use href="#blueSilhouette" fill="url(#blueBase)" stroke="#14294f" stroke-width="8" stroke-linejoin="round"/>
+        <g clip-path="url(#blueClip)">
+          <!-- upper crystal -->
+          <path d="M76 177 L151 142 L187 158 L185 218 L151 240 L82 225 Z" fill="url(#blueLight)" stroke="#d8f8ff" stroke-width="2.5"/>
+          <path d="M76 177 L151 142 L121 210 L82 225 Z" fill="#82d6fb"/>
+          <path d="M151 142 L187 158 L185 218 L151 240 L151 191 Z" fill="#3d91e4" opacity=".78"/>
+          <path d="M121 210 L151 191 L185 218 L151 240 L82 225 Z" fill="#5aadef" opacity=".72"/>
+          <!-- left shoulder and broad lower facets -->
+          <path d="M43 256 L82 225 L151 240 L117 296 L34 315 Z" fill="#91d9fb" stroke="#d4f5ff" stroke-width="2"/>
+          <path d="M17 332 L43 256 L82 225 L117 296 L84 361 L39 379 Z" fill="#55b2f2"/>
+          <path d="M82 225 L151 240 L194 211 L250 241 L250 302 L279 322 L219 367 L117 296 Z" fill="#3d8de1" opacity=".9"/>
+          <path d="M117 296 L151 240 L194 211 L194 276 L219 367 L145 411 L84 361 Z" fill="#2e75d0" opacity=".82"/>
+          <path d="M17 332 L39 379 L84 361 L145 411 L126 440 Q73 432 42 399 Q17 373 17 332 Z" fill="#4c9fe7" opacity=".8"/>
+          <path d="M145 411 L219 367 L279 322 L308 306 L328 324 L328 399 L306 433 L283 442 L126 440 Z" fill="#174cae" opacity=".84"/>
+          <path d="M219 367 L279 322 L308 306 L328 324 L328 399 L306 433 L283 442 L239 414 Z" fill="#2368c5" opacity=".65"/>
+          <!-- facet edges -->
+          <path d="M76 177 L121 210 L151 191 L187 158 M82 225 L151 240 L185 218 M43 256 L82 225 L117 296 L34 315 M117 296 L151 240 L194 211 L194 276 L219 367 M39 379 L84 361 L145 411 L219 367 L279 322 M145 411 L126 440 M250 241 L250 302 L279 322" fill="none" stroke="#d5f5ff" stroke-width="2" opacity=".8"/>
+          <path d="M82 225 L117 296 L84 361 M151 240 L145 411 M194 276 L219 367 M279 322 L239 414" fill="none" stroke="#123e91" stroke-width="1.8" opacity=".36"/>
+          <rect x="10" y="135" width="330" height="315" fill="url(#facetGrain)" opacity=".5"/>
+          <path d="M83 177 L147 147 L177 160 L151 166 Z" fill="#fff" opacity=".5"/>
+          <path d="M31 309 L48 267 L70 250 L53 293 Z" fill="#fff" opacity=".24"/>
+        </g>
+        <use href="#blueSilhouette" fill="none" stroke="#14294f" stroke-width="7.5" stroke-linejoin="round"/>
+      </g>
+
+      <path id="redSilhouette" d="M338 168 L376 133 Q408 120 438 139 Q481 162 500 205 Q518 246 510 287 Q504 326 480 354 Q465 371 446 381 L450 428 L428 447 L333 447 L306 433 L326 398 L326 350 L294 330 L294 255 L330 228 Z"/>
+      <clipPath id="redClip"><use href="#redSilhouette"/></clipPath>
+      <g id="stone-red" filter="url(#stoneShadow)">
+        <use href="#redSilhouette" fill="url(#redBase)" stroke="#63251f" stroke-width="8" stroke-linejoin="round"/>
+        <g clip-path="url(#redClip)">
+          <!-- upper facets -->
+          <path d="M338 168 L376 133 Q408 120 438 139 L469 173 L421 190 L373 181 Z" fill="url(#redLight)" stroke="#fff0e9" stroke-width="2.5"/>
+          <path d="M376 133 Q408 120 438 139 L421 190 L373 181 Z" fill="#f9c0ae" opacity=".8"/>
+          <path d="M438 139 Q481 162 500 205 L469 260 L421 190 Z" fill="#e84e42" opacity=".85"/>
+          <path d="M338 168 L373 181 L330 228 L294 255 L294 330 L326 350 L326 271 L355 228 Z" fill="#c93632" opacity=".88"/>
+          <!-- large central and right planes -->
+          <path d="M373 181 L421 190 L469 260 L446 325 L390 354 L355 310 L355 228 Z" fill="#d83e37"/>
+          <path d="M421 190 L469 260 L446 325 L390 354 L390 282 Z" fill="#b82d30" opacity=".82"/>
+          <path d="M330 228 L373 181 L355 228 L355 310 L326 350 L294 330 L294 255 Z" fill="#e94e40" opacity=".72"/>
+          <path d="M355 310 L390 354 L446 325 L480 354 Q465 371 446 381 L450 428 L428 447 L333 447 L306 433 L326 398 L326 350 Z" fill="url(#redDark)" opacity=".9"/>
+          <path d="M326 350 L355 310 L390 354 L390 420 L333 447 L306 433 L326 398 Z" fill="#d93d36" opacity=".7"/>
+          <path d="M390 354 L446 325 L480 354 Q465 371 446 381 L450 428 L428 447 L390 438 Z" fill="#a9232c" opacity=".6"/>
+          <!-- base / foot -->
+          <path d="M326 398 L333 447 L428 447 L450 428 L446 381 L420 402 L375 416 Z" fill="#c53b32" stroke="#f58b70" stroke-width="2"/>
+          <path d="M333 447 L375 416 L420 402 L428 447 Z" fill="#9f292c" opacity=".8"/>
+          <!-- facet edges and glints -->
+          <path d="M338 168 L373 181 L421 190 L469 173 M373 181 L355 228 L355 310 L390 354 L446 325 L469 260 M330 228 L355 228 M294 255 L330 228 M326 350 L355 310 M390 354 L390 438 M333 447 L375 416 L420 402 L450 428" fill="none" stroke="#ffe4d8" stroke-width="2" opacity=".78"/>
+          <path d="M338 168 L376 133 L438 139 L469 173" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+          <rect x="288" y="120" width="240" height="335" fill="url(#facetGrain)" opacity=".48"/>
+          <path d="M383 140 L410 134 L438 146 L420 151 Z" fill="#fff" opacity=".62"/>
+          <path d="M478 194 L495 229 L499 259 L486 238 Z" fill="#fff" opacity=".2"/>
+        </g>
+        <use href="#redSilhouette" fill="none" stroke="#63251f" stroke-width="7.5" stroke-linejoin="round"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">THE THREE STONES</p>
+      <h1>سه سنگ</h1>
+      <p class="subtitle">بازطراحی وکتوری با حفظ فرم کریستالی، شکست‌ها و رنگ‌بندی مرجع</p>
+    </header>
+
+    <h2 class="section-title">ترکیب اصلی · سنگ‌ها در کنار هم</h2>
+    <section class="hero-card" aria-label="سه سنگ در ترکیب اصلی">
+      <svg class="hero-svg" viewBox="0 0 529 465" role="img" aria-label="سه سنگ زرد، آبی و قرمز در ترکیب اصلی">
+        <defs>
+          <radialGradient id="raysFade"><stop offset="0" stop-color="#f2c24c" stop-opacity=".28"/><stop offset="1" stop-color="#f2c24c" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g fill="none" stroke="#e8b943" stroke-width="3.2" stroke-dasharray="2 10" stroke-linecap="round" opacity=".58">
+          <path d="M265 18 L265 -12"/><path d="M180 40 L76 -68"/><path d="M350 40 L455 -68"/>
+          <path d="M120 111 L-5 70"/><path d="M410 111 L535 70"/>
+          <path d="M75 190 L-40 165"/><path d="M455 190 L570 165"/>
+        </g>
+        <ellipse cx="265" cy="447" rx="226" ry="9" fill="#4a3926" opacity=".13"/>
+        <ellipse cx="265" cy="447" rx="170" ry="5" fill="#4a3926" opacity=".09"/>
+        <use href="#stone-yellow"/>
+        <use href="#stone-blue"/>
+        <use href="#stone-red"/>
+      </svg>
+    </section>
+
+    <h2 class="section-title">سنگ‌ها · طراحی جداگانه</h2>
+    <section class="stones-grid" aria-label="سه سنگ به‌صورت جداگانه">
+      <article class="stone-card">
+        <div class="stone-stage">
+          <svg viewBox="108 0 340 340" role="img" aria-label="سنگ زرد">
+            <use href="#stone-yellow"/>
+          </svg>
+        </div>
+        <div class="stone-meta">
+          <div><div class="stone-name">سنگ آفرینش</div><div class="stone-role">CREATION · زرد</div></div>
+          <span class="swatch" style="background:#f2bd28"></span>
+        </div>
+      </article>
+      <article class="stone-card">
+        <div class="stone-stage">
+          <svg viewBox="0 125 340 335" role="img" aria-label="سنگ آبی">
+            <use href="#stone-blue"/>
+          </svg>
+        </div>
+        <div class="stone-meta">
+          <div><div class="stone-name">سنگ خرد</div><div class="stone-role">WISDOM · آبی</div></div>
+          <span class="swatch" style="background:#2474cf"></span>
+        </div>
+      </article>
+      <article class="stone-card">
+        <div class="stone-stage">
+          <svg viewBox="282 115 245 345" role="img" aria-label="سنگ قرمز">
+            <use href="#stone-red"/>
+          </svg>
+        </div>
+        <div class="stone-meta">
+          <div><div class="stone-name">سنگ زندگی</div><div class="stone-role">LIFE · قرمز</div></div>
+          <span class="swatch" style="background:#d94336"></span>
+        </div>
+      </article>
+    </section>
+    <p class="note">تمام اجزای سنگ‌ها با SVG ترسیم شده‌اند؛ مسیرهای اصلی، facetها، رنگ‌ها و strokeها داخل همین فایل قابل ویرایش‌اند.</p>
+  </main>
+</body>
+</html>

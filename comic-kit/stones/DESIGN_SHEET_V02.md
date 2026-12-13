@@ -65,3 +65,11 @@
 - [ ] PNG دقیقاً و بدون تبدیل مجدد در مسیر `comic-kit/stones/gemstone-design-sheet-v02.png` در GitHub ثبت و بازبینی شده است.
 
 **منبع هندسی / رنگ‌ها:** [STONES.md](STONES.md)، **راهنمای شخصیت‌ها:** [DESIGN_SYSTEM.md](../characters/DESIGN_SYSTEM.md).
+
+
+## ۸. فایل‌های وکتوری قابل‌ویرایش در ریپازیتوری
+
+- [stones-combined-separated.svg](stones-combined-separated.svg): شیت مستقلِ وکتوری شامل سه سنگ متصل در بالا و همان **سه گروه SVG بدون تغییر contour** در پایین. هر چهار نمایش از گروه‌های یکسان SVG اصلی استفاده می‌کنند؛ بنابراین اجزای جدا دقیقاً همان هندسهٔ قسمت‌های ترکیبی را دارند.
+- [three-stones-editable-source.html](three-stones-editable-source.html): سورس HTML/SVG ارائه‌شده در گفتگو، با gradientها، facetها، silhouetteها و گروه‌های مستقلِ سنگ‌ها؛ برای ویرایش منبع طراحی.
+
+**تفاوت مرجع:** این SVG بر اساس فایل وکتوری اصلی است و جایگزین فایل رستریِ جدید `gemstone_design_sheet_trio.png` با هافتون و چیدمان جدید نیست. فایل PNG اخیر هنوز برای آپلود دقیق در مسیر `gemstone-design-sheet-v02.png` باقی مانده است.

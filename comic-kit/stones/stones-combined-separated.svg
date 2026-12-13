@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1060" viewBox="0 0 1400 1060">
+<defs>
+      <linearGradient id="goldBase" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff17a"/><stop offset=".42" stop-color="#f7cb36"/><stop offset="1" stop-color="#d98a16"/>
+      </linearGradient>
+      <linearGradient id="goldLight" x1="0" y1="0" x2=".8" y2="1">
+        <stop offset="0" stop-color="#fff9bd"/><stop offset="1" stop-color="#f4c52c"/>
+      </linearGradient>
+      <linearGradient id="goldDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e7a51e"/><stop offset="1" stop-color="#b96d16"/>
+      </linearGradient>
+      <linearGradient id="blueBase" x1="0" y1="0" x2=".9" y2="1">
+        <stop offset="0" stop-color="#9ce5ff"/><stop offset=".42" stop-color="#4da7f0"/><stop offset="1" stop-color="#164cae"/>
+      </linearGradient>
+      <linearGradient id="blueLight" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d5f8ff"/><stop offset="1" stop-color="#68bafa"/>
+      </linearGradient>
+      <linearGradient id="blueDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#347edb"/><stop offset="1" stop-color="#153b91"/>
+      </linearGradient>
+      <linearGradient id="redBase" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff9a83"/><stop offset=".4" stop-color="#ec5140"/><stop offset="1" stop-color="#a51f26"/>
+      </linearGradient>
+      <linearGradient id="redLight" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff0e8"/><stop offset="1" stop-color="#f87963"/>
+      </linearGradient>
+      <linearGradient id="redDark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d83b34"/><stop offset="1" stop-color="#8e1e27"/>
+      </linearGradient>
+      <filter id="stoneShadow" x="-25%" y="-25%" width="150%" height="160%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+        <feOffset dy="4" result="offset"/>
+        <feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <pattern id="facetGrain" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="1.2" cy="1.2" r=".55" fill="#fff" opacity=".22"/>
+        <circle cx="5.4" cy="4.8" r=".45" fill="#542d21" opacity=".08"/>
+      </pattern>
+
+      <path id="yellowSilhouette" d="M124 96 L125 68 L173 47 L212 54 L226 20 Q264 2 302 19 L316 54 L349 47 L402 72 L438 103 L430 136 L342 198 L331 226 L309 239 L309 309 L279 326 L251 310 L251 249 L197 220 L196 148 L153 136 Z"/>
+      <clipPath id="yellowClip"><use href="#yellowSilhouette"/></clipPath>
+      <g id="stone-yellow" filter="url(#stoneShadow)">
+        <use href="#yellowSilhouette" fill="url(#goldBase)" stroke="#3c291b" stroke-width="8" stroke-linejoin="round"/>
+        <g clip-path="url(#yellowClip)">
+          <!-- crown's three raised facets -->
+          <path d="M126 70 L177 51 L233 136 L201 145 Z" fill="#f8d64c" stroke="#fff2a3" stroke-width="2.4"/>
+          <path d="M177 51 L211 56 L264 151 L233 136 Z" fill="#eeb42b" opacity=".9"/>
+          <path d="M228 20 L264 10 L298 23 L296 151 L267 185 L235 165 Z" fill="url(#goldLight)" stroke="#fff4b0" stroke-width="2.5"/>
+          <path d="M264 10 L298 23 L296 151 L267 185 Z" fill="#f6d54a" opacity=".88"/>
+          <path d="M316 55 L349 51 L400 74 L433 104 L340 164 L303 146 Z" fill="#f4c53b" stroke="#fff0a0" stroke-width="2.4"/>
+          <path d="M349 51 L400 74 L433 104 L340 164 L367 105 Z" fill="#e9a925" opacity=".78"/>
+          <!-- central junction and lower stem -->
+          <path d="M198 147 L267 185 L340 147 L331 226 L309 239 L309 309 L279 326 L251 310 L251 249 L197 220 Z" fill="url(#goldDark)" stroke="#fbe58b" stroke-width="2.5"/>
+          <path d="M198 147 L267 185 L267 222 L251 249 L197 220 Z" fill="#f4c33b" opacity=".95"/>
+          <path d="M267 185 L340 147 L331 226 L309 239 L267 222 Z" fill="#e9a72a" opacity=".92"/>
+          <path d="M267 222 L309 239 L309 309 L279 326 L267 318 Z" fill="#d88d1c" opacity=".7"/>
+          <path d="M251 249 L267 222 L267 318 L251 310 Z" fill="#f8d44b" opacity=".65"/>
+          <!-- sharp facet seams -->
+          <path d="M177 51 L201 145 L233 136 M228 20 L235 165 L267 185 M298 23 L296 151 L340 164 M316 55 L303 146 M198 147 L267 185 L340 147 M267 185 L267 318" fill="none" stroke="#fff7c7" stroke-width="2" opacity=".75"/>
+          <path d="M124 96 L177 51 L212 54 L226 20 M349 47 L402 72 L438 103" fill="none" stroke="#fff9d5" stroke-width="2.3" opacity=".7"/>
+          <rect x="115" y="0" width="335" height="335" fill="url(#facetGrain)" opacity=".55"/>
+          <path d="M237 24 L264 15 L290 26 L287 34 L240 34 Z" fill="#fff" opacity=".62"/>
+          <path d="M132 73 L175 55 L188 72 L145 91 Z" fill="#fff" opacity=".32"/>
+          <path d="M354 56 L394 76 L409 92 L371 79 Z" fill="#fff" opacity=".3"/>
+        </g>
+        <use href="#yellowSilhouette" fill="none" stroke="#3b2819" stroke-width="7" stroke-linejoin="round"/>
+      </g>
+
+      <path id="blueSilhouette" d="M151 141 Q169 139 188 151 L194 210 L250 240 L251 302 L279 322 L308 306 L328 324 L328 399 L306 433 L283 442 L126 440 Q73 432 42 399 Q17 373 17 332 Q15 286 43 256 Q56 242 75 230 Q77 192 103 164 Q124 143 151 141 Z"/>
+      <clipPath id="blueClip"><use href="#blueSilhouette"/></clipPath>
+      <g id="stone-blue" filter="url(#stoneShadow)">
+        <use href="#blueSilhouette" fill="url(#blueBase)" stroke="#14294f" stroke-width="8" stroke-linejoin="round"/>
+        <g clip-path="url(#blueClip)">
+          <!-- upper crystal -->
+          <path d="M76 177 L151 142 L187 158 L185 218 L151 240 L82 225 Z" fill="url(#blueLight)" stroke="#d8f8ff" stroke-width="2.5"/>
+          <path d="M76 177 L151 142 L121 210 L82 225 Z" fill="#82d6fb"/>
+          <path d="M151 142 L187 158 L185 218 L151 240 L151 191 Z" fill="#3d91e4" opacity=".78"/>
+          <path d="M121 210 L151 191 L185 218 L151 240 L82 225 Z" fill="#5aadef" opacity=".72"/>
+          <!-- left shoulder and broad lower facets -->
+          <path d="M43 256 L82 225 L151 240 L117 296 L34 315 Z" fill="#91d9fb" stroke="#d4f5ff" stroke-width="2"/>
+          <path d="M17 332 L43 256 L82 225 L117 296 L84 361 L39 379 Z" fill="#55b2f2"/>
+          <path d="M82 225 L151 240 L194 211 L250 241 L250 302 L279 322 L219 367 L117 296 Z" fill="#3d8de1" opacity=".9"/>
+          <path d="M117 296 L151 240 L194 211 L194 276 L219 367 L145 411 L84 361 Z" fill="#2e75d0" opacity=".82"/>
+          <path d="M17 332 L39 379 L84 361 L145 411 L126 440 Q73 432 42 399 Q17 373 17 332 Z" fill="#4c9fe7" opacity=".8"/>
+          <path d="M145 411 L219 367 L279 322 L308 306 L328 324 L328 399 L306 433 L283 442 L126 440 Z" fill="#174cae" opacity=".84"/>
+          <path d="M219 367 L279 322 L308 306 L328 324 L328 399 L306 433 L283 442 L239 414 Z" fill="#2368c5" opacity=".65"/>
+          <!-- facet edges -->
+          <path d="M76 177 L121 210 L151 191 L187 158 M82 225 L151 240 L185 218 M43 256 L82 225 L117 296 L34 315 M117 296 L151 240 L194 211 L194 276 L219 367 M39 379 L84 361 L145 411 L219 367 L279 322 M145 411 L126 440 M250 241 L250 302 L279 322" fill="none" stroke="#d5f5ff" stroke-width="2" opacity=".8"/>
+          <path d="M82 225 L117 296 L84 361 M151 240 L145 411 M194 276 L219 367 M279 322 L239 414" fill="none" stroke="#123e91" stroke-width="1.8" opacity=".36"/>
+          <rect x="10" y="135" width="330" height="315" fill="url(#facetGrain)" opacity=".5"/>
+          <path d="M83 177 L147 147 L177 160 L151 166 Z" fill="#fff" opacity=".5"/>
+          <path d="M31 309 L48 267 L70 250 L53 293 Z" fill="#fff" opacity=".24"/>
+        </g>
+        <use href="#blueSilhouette" fill="none" stroke="#14294f" stroke-width="7.5" stroke-linejoin="round"/>
+      </g>
+
+      <path id="redSilhouette" d="M338 168 L376 133 Q408 120 438 139 Q481 162 500 205 Q518 246 510 287 Q504 326 480 354 Q465 371 446 381 L450 428 L428 447 L333 447 L306 433 L326 398 L326 350 L294 330 L294 255 L330 228 Z"/>
+      <clipPath id="redClip"><use href="#redSilhouette"/></clipPath>
+      <g id="stone-red" filter="url(#stoneShadow)">
+        <use href="#redSilhouette" fill="url(#redBase)" stroke="#63251f" stroke-width="8" stroke-linejoin="round"/>
+        <g clip-path="url(#redClip)">
+          <!-- upper facets -->
+          <path d="M338 168 L376 133 Q408 120 438 139 L469 173 L421 190 L373 181 Z" fill="url(#redLight)" stroke="#fff0e9" stroke-width="2.5"/>
+          <path d="M376 133 Q408 120 438 139 L421 190 L373 181 Z" fill="#f9c0ae" opacity=".8"/>
+          <path d="M438 139 Q481 162 500 205 L469 260 L421 190 Z" fill="#e84e42" opacity=".85"/>
+          <path d="M338 168 L373 181 L330 228 L294 255 L294 330 L326 350 L326 271 L355 228 Z" fill="#c93632" opacity=".88"/>
+          <!-- large central and right planes -->
+          <path d="M373 181 L421 190 L469 260 L446 325 L390 354 L355 310 L355 228 Z" fill="#d83e37"/>
+          <path d="M421 190 L469 260 L446 325 L390 354 L390 282 Z" fill="#b82d30" opacity=".82"/>
+          <path d="M330 228 L373 181 L355 228 L355 310 L326 350 L294 330 L294 255 Z" fill="#e94e40" opacity=".72"/>
+          <path d="M355 310 L390 354 L446 325 L480 354 Q465 371 446 381 L450 428 L428 447 L333 447 L306 433 L326 398 L326 350 Z" fill="url(#redDark)" opacity=".9"/>
+          <path d="M326 350 L355 310 L390 354 L390 420 L333 447 L306 433 L326 398 Z" fill="#d93d36" opacity=".7"/>
+          <path d="M390 354 L446 325 L480 354 Q465 371 446 381 L450 428 L428 447 L390 438 Z" fill="#a9232c" opacity=".6"/>
+          <!-- base / foot -->
+          <path d="M326 398 L333 447 L428 447 L450 428 L446 381 L420 402 L375 416 Z" fill="#c53b32" stroke="#f58b70" stroke-width="2"/>
+          <path d="M333 447 L375 416 L420 402 L428 447 Z" fill="#9f292c" opacity=".8"/>
+          <!-- facet edges and glints -->
+          <path d="M338 168 L373 181 L421 190 L469 173 M373 181 L355 228 L355 310 L390 354 L446 325 L469 260 M330 228 L355 228 M294 255 L330 228 M326 350 L355 310 M390 354 L390 438 M333 447 L375 416 L420 402 L450 428" fill="none" stroke="#ffe4d8" stroke-width="2" opacity=".78"/>
+          <path d="M338 168 L376 133 L438 139 L469 173" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+          <rect x="288" y="120" width="240" height="335" fill="url(#facetGrain)" opacity=".48"/>
+          <path d="M383 140 L410 134 L438 146 L420 151 Z" fill="#fff" opacity=".62"/>
+          <path d="M478 194 L495 229 L499 259 L486 238 Z" fill="#fff" opacity=".2"/>
+        </g>
+        <use href="#redSilhouette" fill="none" stroke="#63251f" stroke-width="7.5" stroke-linejoin="round"/>
+      </g>
+    </defs>
+<rect width="1400" height="1060" fill="#fbf7ed" />
+<g transform="translate(390 12) scale(1.16)">
+<use href="#stone-yellow" />
+<use href="#stone-blue" />
+<use href="#stone-red" />
+</g>
+<path d="M125 560H585 M815 560H1275" stroke="#d7ac53" stroke-width="2" />
+<text x="700" y="569" text-anchor="middle" fill="#3c291b" font-family="Georgia, serif" font-size="25" font-weight="bold" letter-spacing="3">THREE STONES</text>
+<g transform="translate(205 655) scale(.68) translate(-124 -10)"><use href="#stone-yellow" /></g>
+<g transform="translate(570 655) scale(.72) translate(-17 -141)"><use href="#stone-blue" /></g>
+<g transform="translate(1060 655) scale(.72) translate(-294 -120)"><use href="#stone-red" /></g>
+<g fill="#3c291b" text-anchor="middle" font-family="Georgia, serif" font-size="25" letter-spacing="2">
+<text x="313" y="960">CREATION STONE</text>
+<text x="682" y="960">WISDOM STONE</text>
+<text x="1140" y="960">LIFE STONE</text>
+</g>
+</svg>
